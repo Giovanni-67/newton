@@ -167,3 +167,29 @@ it("supports the single-line demo: only the expanded step against the default ac
   // A misread such as 426+2 is never silently repaired into the intended step.
   expect(checkDistribution(normalizeExpression("426+2")).status).toBe("unsupported");
 });
+
+it("checks an independent signed-integer distribution matrix without false positives", () => {
+  // These coefficients are calculated directly, not by the verifier/parser under test.
+  // Include sign combinations, unit factors, commuted terms and different variable names.
+  const factors = [-5, -1, 1, 4];
+  const coefficients = [-3, -1, 1, 6];
+  const constants = [-7, -2, 2, 9];
+  const variables = ["x", "k", "z"];
+  const signed = (value: number) => value < 0 ? String(value) : `+${value}`;
+  for (const factor of factors) {
+    for (const coefficient of coefficients) {
+      for (const constant of constants) {
+        for (const variable of variables) {
+          const problem = `${factor}(${coefficient}${variable}${signed(constant)})`;
+          const a = factor * coefficient;
+          const b = factor * constant;
+          const expanded = `${a}${variable}${signed(b)}`;
+          const wrong = `${a}${variable}${signed(b + 1)}`;
+          expect(checkDistribution(expanded, problem).status, problem).toBe("correct");
+          expect(checkDistribution(`${b}${signed(a)}${variable}=${problem}`, problem).status, problem).toBe("correct");
+          expect(checkDistribution(wrong, problem).status, problem).toBe("incorrect");
+        }
+      }
+    }
+  }
+});
