@@ -115,13 +115,13 @@ Adding a key does **not** enable production voice. See [local voice setup](docs/
 and [Google authentication setup](docs/google-auth.md).
 
 ```sh
-npm run lint
-npm run typecheck
-npm test
-npm run build
+npm run verify
 ```
 
-`npm run test:e2e` runs browser checks after `npx playwright install chromium`.
+`npm run verify` runs lint, typechecking, offline tests (including local PostgreSQL
+RLS checks), and the production build; CI runs the same command. For user-facing
+workspace or authentication changes, also run `npm run test:e2e` after
+`npx playwright install chromium`.
 `npm run test:vision` and `npm run test:hosted` are separate, opt-in live-service
 checks; they are not part of the default test suite. The build prepares local
 drawing/math fonts and PDF.js assets through its `prebuild` hook.

@@ -34,7 +34,7 @@ Before implementing a workstream, read its assigned specification in `docs/works
 
 ## Validation and reporting
 
-Run relevant tests (`npm test`), ESLint (`npm run lint`), and TypeScript (`npm run typecheck`) before reporting implementation complete. Run `npm run build` for application, dependency, configuration, and integration changes. Report failures honestly; summarize modified files and integration assumptions. Use the repository `validate-change` and `integration-review` skills when relevant.
+Run `npm run verify` before reporting implementation complete; for user-facing workspace/authentication changes, also run affected `npm run test:e2e` checks. Live provider and hosted-data checks are separately authorized opt-in checks. Report failures honestly; summarize modified files and integration assumptions. Use the repository `validate-change` and `integration-review` skills when relevant.
 
 ## Git
 
